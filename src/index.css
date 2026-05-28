@@ -1,0 +1,320 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #1e293b;
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   OPTION B PALETTE — teal/sky/orange/pink sunset
+   ========================================= */
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b1220; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #14b8a6, #0ea5e9, #f97316, #ec4899);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #0d9488, #0284c7, #ea580c, #db2777);
+}
+
+/* Nude calm aurora — teal + sky + orange + pink */
+.bg-aurora {
+  background: linear-gradient(-45deg,
+    #0b1220, #134e4a, #0c4a6e, #7c2d12,
+    #831843, #1e3a5f, #1e293b);
+  background-size: 400% 400%;
+  animation: aurora 22s ease infinite;
+}
+
+.bg-aurora-warm {
+  background: linear-gradient(-45deg, #1e293b, #7c2d12, #831843, #0d9488, #0b1220);
+  background-size: 400% 400%;
+  animation: aurora 20s ease infinite;
+}
+
+.bg-aurora-soft {
+  background: linear-gradient(-45deg, #0b1220, #134e4a, #0c4a6e, #831843, #0b1220);
+  background-size: 400% 400%;
+  animation: aurora 25s ease infinite;
+}
+
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating blobs — teal/sky/orange/pink */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: float 22s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -70px) scale(1.12); }
+  66% { transform: translate(-40px, 50px) scale(0.9); }
+}
+
+/* Glass — slightly warmer */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Gradient text — main brand (teal → sky → orange → pink) */
+.gradient-text {
+  background: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 30%, #f97316 65%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-ocean {
+  background: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-sunset {
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Shimmer */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Pulse ring — sunset orange/pink */
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6); }
+  70% { box-shadow: 0 0 0 20px rgba(236, 72, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+}
+.pulse-ring { animation: pulseRing 2s infinite; }
+
+/* Plane fly — improved */
+@keyframes flyAcross {
+  0% { 
+    transform: translateX(-10vw) translateY(20vh) rotate(-5deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateX(110vw) translateY(-10vh) rotate(-5deg);
+    opacity: 0;
+  }
+}
+.fly-across { 
+  animation: flyAcross 18s linear infinite;
+}
+
+/* Realistic plane trail */
+@keyframes planeTrail {
+  0% { 
+    opacity: 0;
+    transform: translateX(0) scaleX(0);
+  }
+  10% {
+    opacity: 0.6;
+    transform: translateX(0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(200px) scaleX(2);
+  }
+}
+.plane-trail {
+  animation: planeTrail 3s ease-out infinite;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+
+/* Leaflet — teal/orange accent */
+.leaflet-container {
+  background: #0b1220 !important;
+  font-family: inherit;
+}
+.leaflet-tile-pane { filter: hue-rotate(180deg) invert(0.9) brightness(0.9) saturate(0.7); }
+.leaflet-popup-content-wrapper {
+  background: rgba(11, 18, 32, 0.95) !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+.leaflet-popup-tip { background: rgba(11, 18, 32, 0.95) !important; }
+.leaflet-popup-content { margin: 10px 14px; font-size: 13px; }
+
+/* Typing indicator */
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+.typing-dot { animation: typingBounce 1.4s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Slide in */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slideUp 0.6s ease-out forwards; }
+
+/* Button glow */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.btn-glow:hover::before { transform: translateX(100%); }
+
+/* Card hover lift — sunset glow */
+.card-lift {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -15px rgba(249, 115, 22, 0.25), 0 15px 30px -10px rgba(236, 72, 153, 0.2);
+}
+
+/* No select */
+.no-select { user-select: none; -webkit-user-select: none; }
+
+/* =========================================
+   BOMBÉ TEXT EFFECTS — animations
+   ========================================= */
+
+/* Gradient wave animation — text that flows */
+@keyframes gradientWave {
+  0%, 100% { 
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+  }
+  50% { 
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+  }
+}
+.animate-gradient-wave {
+  background-size: 200% 100%;
+  animation: gradientWave 4s ease-in-out infinite;
+}
+
+/* Slow pulse — for images */
+@keyframes pulseSlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.animate-pulse-slow {
+  animation: pulseSlow 8s ease-in-out infinite;
+}
+
+/* Floating — subtle up/down */
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float-soft {
+  animation: floatSoft 4s ease-in-out infinite;
+}
+
+/* Bounce in — for text entry */
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-bounce-in {
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Glow pulse — for accents */
+@keyframes glowPulse {
+  0%, 100% { 
+    text-shadow: 0 0 10px rgba(249, 115, 22, 0.5), 0 0 20px rgba(14, 165, 233, 0.3), 0 0 30px rgba(236, 72, 153, 0.2);
+  }
+  50% { 
+    text-shadow: 0 0 20px rgba(249, 115, 22, 0.8), 0 0 40px rgba(14, 165, 233, 0.5), 0 0 60px rgba(236, 72, 153, 0.4);
+  }
+}
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Bombé text — 3D effect */
+.text-bombe {
+  text-shadow: 
+    0 1px 0 rgba(0,0,0,0.2),
+    0 2px 0 rgba(0,0,0,0.2),
+    0 3px 0 rgba(0,0,0,0.2),
+    0 4px 0 rgba(0,0,0,0.2),
+    0 5px 10px rgba(0,0,0,0.4);
+}
+
+/* Hover scale with spring */
+.hover-bounce {
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.hover-bounce:hover {
+  transform: scale(1.05);
+}
